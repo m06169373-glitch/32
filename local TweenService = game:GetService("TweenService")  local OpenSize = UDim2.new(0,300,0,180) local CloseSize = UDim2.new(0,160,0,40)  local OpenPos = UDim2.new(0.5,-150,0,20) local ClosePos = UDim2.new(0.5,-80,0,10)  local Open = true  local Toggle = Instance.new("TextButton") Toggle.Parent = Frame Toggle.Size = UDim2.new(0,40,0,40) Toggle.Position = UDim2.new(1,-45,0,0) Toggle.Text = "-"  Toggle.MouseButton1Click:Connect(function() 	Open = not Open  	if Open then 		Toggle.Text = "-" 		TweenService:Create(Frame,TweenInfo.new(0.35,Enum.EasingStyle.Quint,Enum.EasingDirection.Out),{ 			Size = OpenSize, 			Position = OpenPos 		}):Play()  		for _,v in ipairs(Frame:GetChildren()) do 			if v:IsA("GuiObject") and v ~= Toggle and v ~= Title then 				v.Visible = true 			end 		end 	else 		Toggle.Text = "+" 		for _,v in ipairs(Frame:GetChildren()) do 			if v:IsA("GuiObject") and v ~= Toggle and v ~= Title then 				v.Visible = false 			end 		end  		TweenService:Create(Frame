@@ -1,0 +1,45 @@
+local TweenService = game:GetService("TweenService")
+
+local OpenSize = UDim2.new(0,300,0,180)
+local CloseSize = UDim2.new(0,160,0,40)
+
+local OpenPos = UDim2.new(0.5,-150,0,20)
+local ClosePos = UDim2.new(0.5,-80,0,10)
+
+local Open = true
+
+local Toggle = Instance.new("TextButton")
+Toggle.Parent = Frame
+Toggle.Size = UDim2.new(0,40,0,40)
+Toggle.Position = UDim2.new(1,-45,0,0)
+Toggle.Text = "-"
+
+Toggle.MouseButton1Click:Connect(function()
+	Open = not Open
+
+	if Open then
+		Toggle.Text = "-"
+		TweenService:Create(Frame,TweenInfo.new(0.35,Enum.EasingStyle.Quint,Enum.EasingDirection.Out),{
+			Size = OpenSize,
+			Position = OpenPos
+		}):Play()
+
+		for _,v in ipairs(Frame:GetChildren()) do
+			if v:IsA("GuiObject") and v ~= Toggle and v ~= Title then
+				v.Visible = true
+			end
+		end
+	else
+		Toggle.Text = "+"
+		for _,v in ipairs(Frame:GetChildren()) do
+			if v:IsA("GuiObject") and v ~= Toggle and v ~= Title then
+				v.Visible = false
+			end
+		end
+
+		TweenService:Create(Frame,TweenInfo.new(0.35,Enum.EasingStyle.Quint,Enum.EasingDirection.Out),{
+			Size = CloseSize,
+			Position = ClosePos
+		}):Play()
+	end
+end)‘
